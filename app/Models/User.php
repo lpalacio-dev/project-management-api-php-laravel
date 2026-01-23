@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Concerns\HasUuids; // Importa esto
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -12,7 +11,13 @@ use Spatie\Permission\Traits\HasRoles;
 
 class User extends Authenticatable
 {
-    use HasUuids, HasApiTokens, HasFactory, Notifiable, HasRoles;
+    use HasApiTokens, HasFactory, Notifiable, HasRoles;
+
+    /**
+     * Los abilities que el usuario puede tener en sus tokens
+     * (Opcional: para permisos granulares en tokens)
+     */
+    protected $tokenAbilities = ['*']; // Todas las habilidades por defecto
 
     /**
      * The attributes that are mass assignable.
