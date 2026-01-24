@@ -186,7 +186,9 @@ class ProjectMemberService
         }
 
         // Eliminar el miembro
-        $member->delete();
+        $member->where('project_id', $projectId)
+                ->where('user_id', $memberId)
+                ->delete();
     }
 
     /**

@@ -31,8 +31,8 @@ class UserService
             return collect();
         }
 
-        return User::where('name', 'ILIKE', "%{$searchTerm}%")
-            ->orWhere('email', 'ILIKE', "%{$searchTerm}%")
+        return User::where('name', 'LIKE', "%{$searchTerm}%")
+            ->orWhere('email', 'LIKE', "%{$searchTerm}%")
             ->limit(20)
             ->get(['id', 'name', 'email', 'registration_date']);
     }

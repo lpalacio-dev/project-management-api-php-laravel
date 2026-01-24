@@ -34,7 +34,7 @@ class AuthController extends Controller
             return response()->json([
                 'status' => 'Success',
                 'message' => $result['message'],
-                'user_id' => $result['user']->id,
+                'userId' => $result['user']->id,
                 'username' => $result['user']->name,
             ], 201);
 
@@ -67,7 +67,7 @@ class AuthController extends Controller
             return response()->json([
                 'status' => 'Success',
                 'message' => $result['message'],
-                'user_id' => $result['user']->id,
+                'userId' => $result['user']->id,
                 'username' => $result['user']->name,
                 'roles' => $result['roles'],
                 'token' => $result['token'],
